@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node init && tsx server.ts",
-    "build": "node init && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs && tsx scripts/build-pages.ts",
-    "start": "node init && node dist/server.cjs",
+    "dev": "tsx server.ts",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs && tsx scripts/build-pages.ts",
+    "start": "node dist/server.cjs",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test:build": "node scripts/verify-build.mjs",
