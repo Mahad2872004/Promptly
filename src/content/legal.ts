@@ -20,7 +20,7 @@ const CONTACT = "promptlypk@gmail.com";
 
 export const privacy: LegalDocument = {
   title: "Privacy policy",
-  updated: "3 November 2026",
+  updated: "10 December 2026",
   intro:
     "This policy explains what information Promptly collects through this website, why we collect it, and the choices you have.",
   sections: [
@@ -33,7 +33,6 @@ export const privacy: LegalDocument = {
           list: [
             "Project briefs: your name, email address, company, project type, budget range, and message when you submit the contact form.",
             "Project Blueprint: the project description you type, which is sent to our server to generate a preliminary plan.",
-            "Chat: messages you send through the chat assistant on this site.",
             "Bookings: details you enter when scheduling a call through our booking calendar.",
             "Preferences: your light or dark theme choice, saved in your browser's local storage.",
           ],
@@ -57,7 +56,6 @@ export const privacy: LegalDocument = {
             "Supabase — stores project briefs submitted through the contact form.",
             "Google (Gemini API) — generates Project Blueprint plans from the description you enter.",
             "Calendly — handles call scheduling.",
-            "Aivastark — provides the chat assistant.",
           ],
         },
         "Avoid including confidential or personal details in a Project Blueprint description.",

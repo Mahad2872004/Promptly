@@ -3,7 +3,6 @@ import * as RadixDialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { usePortalContainer } from "./ThemeScope";
-import { useHideChatWidget } from "../site/useHideChatWidget";
 
 export const Dialog = RadixDialog.Root;
 export const DialogTrigger = RadixDialog.Trigger;
@@ -18,12 +17,6 @@ export interface DialogContentProps {
 }
 
 const widths = { sm: "max-w-md", md: "max-w-xl", lg: "max-w-3xl" };
-
-/** Rendered inside Radix Content, which only mounts while the dialog is open. */
-function HideChatWhileOpen() {
-  useHideChatWidget(true);
-  return null;
-}
 
 /** Centered modal with blurred overlay, focus trap and Escape to close. */
 export function DialogContent({
@@ -45,7 +38,6 @@ export function DialogContent({
           className,
         )}
       >
-        <HideChatWhileOpen />
         <RadixDialog.Title className="pr-10 text-h3 text-fg">{title}</RadixDialog.Title>
         {description ? (
           <RadixDialog.Description className="mt-2 text-fg-muted">

@@ -8,7 +8,6 @@ import { CommandPaletteProvider } from "./components/site/CommandPalette";
 import Home from "./pages/home/Home";
 import NotFound from "./pages/NotFound";
 import { PageSkeleton } from "./components/ui/PageSkeleton";
-import { useChatWidgetTheme } from "./components/site/useHideChatWidget";
 import { REDIRECTS } from "./seo";
 import { products } from "./data/products";
 import { allServices } from "./content/services";
@@ -42,7 +41,6 @@ function scrollToHash(id: string, attempts = 180) {
 
 export default function App() {
   const location = useLocation();
-  useChatWidgetTheme();
 
   // Jump, don't glide: a long smooth scroll would make the incoming route's
   // reveals evaluate against the wrong position. Hash links land on target.

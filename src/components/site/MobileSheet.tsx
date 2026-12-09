@@ -7,7 +7,6 @@ import { Badge, Button } from "../ui";
 import { productLinks, resources, services, type NavLink } from "../../content/navigation";
 import { useCommandPalette } from "./CommandPalette";
 import { ThemeButton, Wordmark } from "./Brand";
-import { useHideChatWidget } from "./useHideChatWidget";
 
 const groups: { id: string; label: string; links: (NavLink & { live?: boolean })[] }[] = [
   { id: "services", label: "Services", links: services },
@@ -21,7 +20,6 @@ const bigLink =
 /** Full-screen menu sheet for < lg. Loaded on first open by MobileMenu. */
 export default function MobileSheet({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
   const palette = useCommandPalette();
-  useHideChatWidget(open);
 
   return (
     <RadixDialog.Root open={open} onOpenChange={setOpen}>

@@ -463,13 +463,6 @@
   }
 }
 
-/* Third-party chat launcher: out of the way while a full-screen overlay is
-   open (see useHideChatWidget). !important because the widget puts
-   `all: initial` inline on its host. */
-html[data-overlay-open] #aivastark-widget-host {
-  display: none !important;
-}
-
 /* ── Form fields (floating labels) ─────────────────────────────────────── */
 
 .ds-field {

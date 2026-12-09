@@ -27,7 +27,6 @@ import {
   services,
 } from "../../content/navigation";
 import { faqs } from "../../content/faq";
-import { useHideChatWidget } from "./useHideChatWidget";
 
 /* The ⌘K dialog itself. Loaded on demand by CommandPaletteProvider so cmdk
    and the dialog code stay out of the initial bundle. */
@@ -87,7 +86,6 @@ export default function CommandPalette({
   useEffect(() => {
     if (!open) setQuery("");
   }, [open]);
-  useHideChatWidget(open);
 
   const run = useCallback(
     (action: () => void) => {
