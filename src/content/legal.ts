@@ -28,13 +28,15 @@ export const privacy: LegalDocument = {
       id: "collect",
       title: "Information we collect",
       body: [
-        "We only collect information you choose to send us, plus a small amount stored in your own browser.",
+        "We collect information you choose to send us, anonymous statistics about how the website is used, and a small amount stored in your own browser.",
         {
           list: [
             "Project briefs: your name, email address, company, project type, budget range, and message when you submit the contact form.",
             "Project Blueprint: the project description you type, which is sent to our server to generate a preliminary plan.",
             "Bookings: details you enter when scheduling a call through our booking calendar.",
             "Preferences: your light or dark theme choice, saved in your browser's local storage.",
+            "Usage statistics: anonymous, aggregated page views — such as the page visited, the referring site, country, and device type — collected without cookies.",
+            "WhatsApp: if you message us on WhatsApp, your number and messages are handled by WhatsApp and visible to us.",
           ],
         },
       ],
@@ -53,9 +55,11 @@ export const privacy: LegalDocument = {
         "We rely on a few providers to run this website. They process information on our behalf and under their own privacy terms:",
         {
           list: [
+            "Vercel — hosts this website and, through Vercel Web Analytics, counts page views without cookies or personal profiles.",
             "Supabase — stores project briefs submitted through the contact form.",
             "Google (Gemini API) — generates Project Blueprint plans from the description you enter.",
             "Calendly — handles call scheduling.",
+            "WhatsApp (Meta) — carries messages you choose to send us there, under its own terms.",
           ],
         },
         "Avoid including confidential or personal details in a Project Blueprint description.",

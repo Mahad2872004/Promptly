@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Badge, Button, GlowOrb, GridBackground } from "../ui";
 import {
   company,
@@ -11,6 +11,8 @@ import {
   productLinks,
   resources,
   services,
+  whatsappDisplay,
+  whatsappUrl,
 } from "../../content/navigation";
 import { Wordmark } from "./Brand";
 
@@ -60,6 +62,20 @@ export function SiteFooter() {
                   {CONTACT_EMAIL}
                 </a>
               </li>
+              {whatsappUrl() && (
+                <li>
+                  <a
+                    href={whatsappUrl()}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2.5 text-fg-muted transition-colors hover:text-fg"
+                  >
+                    <MessageCircle size={16} className="text-accent-icon" aria-hidden />
+                    WhatsApp {whatsappDisplay()}
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </li>
+              )}
               <li>
                 <a
                   href={LINKEDIN_URL}

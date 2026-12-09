@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { ArrowUpRight, CalendarDays, Check, Clock, Linkedin, Mail, MapPin, Send } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Check, Clock, Linkedin, Mail, MapPin, MessageCircle, Send } from "lucide-react";
 import {
   Button,
   Card,
@@ -14,7 +14,14 @@ import {
   TabsList,
   TabsTrigger,
 } from "../../components/ui";
-import { BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, LOCATION } from "../../content/navigation";
+import {
+  BOOKING_URL,
+  CONTACT_EMAIL,
+  LINKEDIN_URL,
+  LOCATION,
+  whatsappDisplay,
+  whatsappUrl,
+} from "../../content/navigation";
 import { BriefForm, PROJECT_TYPES } from "./BriefForm";
 
 /** Calendly inline page, loaded only when asked for. */
@@ -127,6 +134,17 @@ export default function Contact() {
               {[
                 [Clock, "Response time", "We reply within 1 business day"],
                 [Mail, "Email", <a key="e" href={`mailto:${CONTACT_EMAIL}`} className="hover:text-fg hover:underline">{CONTACT_EMAIL}</a>],
+                ...(whatsappUrl()
+                  ? [
+                      [
+                        MessageCircle,
+                        "WhatsApp",
+                        <a key="w" href={whatsappUrl()} target="_blank" rel="noreferrer" className="hover:text-fg hover:underline">
+                          {whatsappDisplay()} <span className="sr-only">(opens in a new tab)</span>
+                        </a>,
+                      ],
+                    ]
+                  : []),
                 [
                   Linkedin,
                   "LinkedIn",

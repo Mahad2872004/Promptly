@@ -3,6 +3,7 @@ import path from "node:path";
 import { NOINDEX, ogImage, pageMeta, SITE_URL } from "../src/seo";
 import { products } from "../src/data/products";
 import { faqs } from "../src/content/faq";
+import { CONTACT_EMAIL, LINKEDIN_URL, WHATSAPP_NUMBER, whatsappDisplay } from "../src/content/navigation";
 
 // For every public route: pre-render the page into the HTML shell (the client
 // hydrates it — see src/main.tsx) and emit route-specific metadata for
@@ -84,8 +85,10 @@ for (const [route, [title, description]] of Object.entries(pageMeta)) {
       "@type": "Organization",
       name: "Promptly",
       url: SITE_URL,
-      email: "promptlypk@gmail.com",
-      sameAs: ["https://www.linkedin.com/company/promptlypk/"],
+      email: CONTACT_EMAIL,
+      ...(WHATSAPP_NUMBER ? { telephone: whatsappDisplay() } : {}),
+      address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
+      sameAs: [LINKEDIN_URL],
     };
     html = html.replace(
       "</head>",

@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import Seo from "./components/Seo";
 import { SiteHeader } from "./components/site/SiteHeader";
 import { SiteFooter } from "./components/site/SiteFooter";
+import { WhatsAppButton } from "./components/site/WhatsAppButton";
 import { CommandPaletteProvider } from "./components/site/CommandPalette";
 import Home from "./pages/home/Home";
 import NotFound from "./pages/NotFound";
@@ -108,6 +109,7 @@ export default function App() {
         </motion.main>
 
         <SiteFooter />
+        <WhatsAppButton />
       </div>
     </CommandPaletteProvider>
   );

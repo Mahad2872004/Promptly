@@ -107,3 +107,21 @@ export const CONTACT_EMAIL = "promptlypk@gmail.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/promptlypk/";
 export const BOOKING_URL = "https://calendly.com/promptlypk/30min";
 export const LOCATION = "Lahore, Pakistan";
+
+/**
+ * WhatsApp number in international format, digits only — e.g. "923001234567"
+ * for +92 300 1234567. While empty, every WhatsApp link and button is hidden.
+ */
+export const WHATSAPP_NUMBER: string = "";
+
+/** Click-to-chat link with a prefilled first message, or "" when no number is set. */
+export function whatsappUrl(text = "Hi Promptly, I'd like to talk about a project.") {
+  return WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}` : "";
+}
+
+/** The number for display: "+92 300 1234567" for Pakistani numbers, "+<digits>" otherwise. */
+export function whatsappDisplay() {
+  const n = WHATSAPP_NUMBER;
+  if (!n) return "";
+  return n.startsWith("92") && n.length === 12 ? `+92 ${n.slice(2, 5)} ${n.slice(5)}` : `+${n}`;
+}
