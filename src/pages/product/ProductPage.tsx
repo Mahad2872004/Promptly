@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, MessageSquare } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, MessageSquare } from "lucide-react";
 import { SiFacebook, SiInstagram, SiShopify, SiWhatsapp } from "react-icons/si";
 import {
   Badge,
@@ -21,14 +21,14 @@ import { products, type ProductDefinition } from "../../data/products";
 import { cn } from "../../lib/cn";
 import { FeatureSnippet } from "./snippets";
 import { LiveDemo } from "./LiveDemo";
+import { ProductScreens } from "./ProductScreens";
+import { ProductCaseStudy } from "./ProductCaseStudy";
 
 /** Each product's own glow, all within the brand palette. */
 const ACCENT: Record<string, { orb: "teal" | "cyan" | "orange"; strength: string }> = {
-  xsender: { orb: "teal", strength: "[--orb-strength:0.32]" },
-  lumetry: { orb: "cyan", strength: "[--orb-strength:0.4]" },
   leadflow: { orb: "orange", strength: "[--orb-strength:0.2]" },
-  retailflow: { orb: "cyan", strength: "[--orb-strength:0.28]" },
 };
+const DEFAULT_ACCENT = { orb: "teal", strength: "[--orb-strength:0.32]" } as const;
 
 const INTEGRATIONS = {
   whatsapp: { label: "WhatsApp", Icon: SiWhatsapp },
@@ -38,9 +38,17 @@ const INTEGRATIONS = {
 };
 
 export function ProductPage({ product: p }: { product: ProductDefinition }) {
-  const accent = ACCENT[p.id] ?? ACCENT.xsender;
-  const next = products[(products.findIndex((x) => x.id === p.id) + 1) % products.length];
+  const accent = ACCENT[p.id] ?? DEFAULT_ACCENT;
+  // With a single product there is no "next" one to point to.
+  const next =
+    products.length > 1 ? products[(products.findIndex((x) => x.id === p.id) + 1) % products.length] : undefined;
   const tryLabel = p.embeddableDemo ? "Try the live demo" : `Explore ${p.name}`;
+  // The case study's closing panel already covers availability.
+  const showAvailability = !p.embeddableDemo && !p.caseStudy;
+  const jumpLinks = [
+    p.screens?.length ? { href: "#preview", label: `See inside ${p.name}` } : null,
+    p.caseStudy ? { href: "#case-study", label: "Read the case study" } : null,
+  ].filter((x): x is { href: string; label: string } => !!x);
 
   return (
     <>
@@ -90,14 +98,27 @@ export function ProductPage({ product: p }: { product: ProductDefinition }) {
                 Talk to us
               </Button>
             </Rise>
+            {jumpLinks.length > 0 && (
+              <Rise delay={0.4} className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+                {jumpLinks.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    className="inline-flex items-center gap-1.5 text-fg-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
+                  >
+                    {l.label} <ArrowDown size={14} aria-hidden />
+                  </a>
+                ))}
+              </Rise>
+            )}
           </div>
         </div>
         <Rise delay={0.45} className="wrap-wide mt-16 md:mt-20">
           <DeviceFrame url={new URL(p.url).host} className="rounded-frame rounded-b-none border-b-0">
             <img
               src={p.preview.src}
-                    srcSet={p.preview.srcSet}
-                    sizes="(min-width: 1320px) 1320px, 100vw"
+              srcSet={p.preview.srcSet}
+              sizes="(min-width: 1320px) 1320px, 100vw"
               alt={p.preview.alt}
               width={p.preview.width}
               height={p.preview.height}
@@ -145,6 +166,10 @@ export function ProductPage({ product: p }: { product: ProductDefinition }) {
         </div>
       </section>
 
+      <ProductScreens product={p} />
+
+      <ProductCaseStudy product={p} />
+
       {/* Live demo */}
       {p.embeddableDemo && (
         <section id="demo" className="scroll-mt-20 border-t border-border section-y" aria-labelledby="demo-title">
@@ -187,41 +212,45 @@ export function ProductPage({ product: p }: { product: ProductDefinition }) {
       )}
 
       {/* Availability (non-demo products) + next product */}
-      <section className="border-t border-border pt-16 md:pt-20">
-        <div className="wrap grid gap-5 lg:grid-cols-2">
-          {!p.embeddableDemo && (
-            <Card size="panel">
-              <Eyebrow>Current product</Eyebrow>
-              <h2 className="mt-4 text-h3 text-fg">{p.status}</h2>
-              <p className="mt-3 text-fg-muted">{p.availability}</p>
-              <Button href={p.url} variant="link" iconRight={<ArrowUpRight size={15} />} className="mt-6">
-                See {p.name} directly
-              </Button>
-            </Card>
-          )}
-          <Card
-            as="article"
-            size="panel"
-            interactive
-            className={cn("group relative overflow-hidden", p.embeddableDemo && "lg:col-span-2")}
-          >
-            <span className="font-mono text-eyebrow text-fg-subtle uppercase">Next product</span>
-            <div className="mt-4 flex items-end justify-between gap-6">
-              <div>
-                <h2 className="text-h2 text-fg">
-                  <Link to={next.path} className="after:absolute after:inset-0 after:content-['']">
-                    {next.name}
-                  </Link>
-                </h2>
-                <p className="mt-2 text-fg-muted">{next.description}</p>
-              </div>
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-border text-fg transition-transform duration-300 group-hover:translate-x-1">
-                <ArrowRight size={20} />
-              </span>
-            </div>
-          </Card>
-        </div>
-      </section>
+      {(showAvailability || next) && (
+        <section className="border-t border-border pt-16 md:pt-20">
+          <div className="wrap grid gap-5 lg:grid-cols-2">
+            {showAvailability && (
+              <Card size="panel" className={cn(!next && "lg:col-span-2")}>
+                <Eyebrow>Current product</Eyebrow>
+                <h2 className="mt-4 text-h3 text-fg">{p.status}</h2>
+                <p className="mt-3 text-fg-muted">{p.availability}</p>
+                <Button href={p.url} variant="link" iconRight={<ArrowUpRight size={15} />} className="mt-6">
+                  See {p.name} directly
+                </Button>
+              </Card>
+            )}
+            {next && (
+              <Card
+                as="article"
+                size="panel"
+                interactive
+                className={cn("group relative overflow-hidden", !showAvailability && "lg:col-span-2")}
+              >
+                <span className="font-mono text-eyebrow text-fg-subtle uppercase">Next product</span>
+                <div className="mt-4 flex items-end justify-between gap-6">
+                  <div>
+                    <h2 className="text-h2 text-fg">
+                      <Link to={next.path} className="after:absolute after:inset-0 after:content-['']">
+                        {next.name}
+                      </Link>
+                    </h2>
+                    <p className="mt-2 text-fg-muted">{next.description}</p>
+                  </div>
+                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-border text-fg transition-transform duration-300 group-hover:translate-x-1">
+                    <ArrowRight size={20} />
+                  </span>
+                </div>
+              </Card>
+            )}
+          </div>
+        </section>
+      )}
 
       <ClosingCTA
         tone="spark"

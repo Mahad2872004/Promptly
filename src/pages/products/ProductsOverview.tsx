@@ -1,6 +1,5 @@
-import React, { useRef } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import {
   Badge,
@@ -15,73 +14,13 @@ import {
   SectionHeader,
 } from "../../components/ui";
 import { ClosingCTA } from "../../components/site/ClosingCTA";
-import { products, type ProductDefinition } from "../../data/products";
+import { products } from "../../data/products";
 import { cn } from "../../lib/cn";
-
-// Final fanned positions per card (stacked at scroll 0).
-const FAN = [
-  { rotate: -9, x: -46, y: 18 },
-  { rotate: -3, x: -15, y: 4 },
-  { rotate: 3, x: 15, y: 4 },
-  { rotate: 9, x: 46, y: 18 },
-];
-
-function FanCard({ product, i, progress }: { product: ProductDefinition; i: number; progress: MotionValue<number> }) {
-  const reduced = useReducedMotion();
-  const f = FAN[i];
-  const rotate = useTransform(progress, [0, 1], [f.rotate * 0.3, f.rotate]);
-  const x = useTransform(progress, [0, 1], [`${f.x * 0.25}%`, `${f.x}%`]);
-  const y = useTransform(progress, [0, 1], [`${i * 3}%`, `${f.y}%`]);
-  return (
-    <motion.div
-      className="absolute inset-x-[18%] top-0 origin-bottom"
-      style={reduced ? { rotate: f.rotate, x: `${f.x}%`, y: `${f.y}%`, zIndex: i } : { rotate, x, y, zIndex: i }}
-    >
-      <div className="overflow-hidden rounded-card border border-border bg-bg-raised shadow-elev-3">
-        <div className="flex items-center justify-between border-b border-border px-3 py-2">
-          <span className="text-xs font-semibold text-fg">{product.name}</span>
-          <span className="flex gap-1">
-            {[0, 1, 2].map((d) => (
-              <span key={d} className="size-1.5 rounded-full bg-border-strong" />
-            ))}
-          </span>
-        </div>
-        <img
-          src={product.preview.src}
-                    srcSet={product.preview.srcSet}
-                    sizes="(min-width: 1024px) 680px, 64vw"
-          alt=""
-          width={product.preview.width}
-          height={product.preview.height}
-          decoding="async"
-          className="block h-auto w-full"
-        />
-      </div>
-    </motion.div>
-  );
-}
-
-function ProductFan() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "center 45%"] });
-  return (
-    <div
-      ref={ref}
-      role="img"
-      aria-label="xSender, Lumetry, LeadFlow and RetailFlow product screens fanned out."
-      className="relative mx-auto aspect-[16/9] w-full max-w-5xl"
-    >
-      {products.map((p, i) => (
-        <FanCard key={p.id} product={p} i={i} progress={scrollYProgress} />
-      ))}
-    </div>
-  );
-}
 
 export default function ProductsOverview() {
   return (
     <>
-      <section className="relative isolate overflow-hidden pt-28 pb-24 md:pt-36 md:pb-40">
+      <section className="relative isolate overflow-hidden pt-28 pb-20 md:pt-36 md:pb-28">
         <GridBackground fade="radial" noise />
         <GlowOrb color="teal" size={820} className="top-[40%] left-[30%] -translate-x-1/2" />
         <GlowOrb color="orange" size={420} className="top-[55%] right-[10%] [--orb-strength:0.14]" />
@@ -94,14 +33,10 @@ export default function ProductsOverview() {
           </h1>
           <Rise delay={0.3}>
             <p className="mt-6 max-w-2xl text-lead text-fg-muted">
-              From customer conversations to commerce intelligence, lead management, and retail operations. Explore
-              the software we build and the problems it addresses.
+              Explore the software we build and the problem it addresses.
             </p>
           </Rise>
         </div>
-        <Rise delay={0.4} className="wrap-wide mt-16 md:mt-20">
-          <ProductFan />
-        </Rise>
       </section>
 
       <section className="section-y border-t border-border" aria-labelledby="portfolio">
@@ -110,9 +45,9 @@ export default function ProductsOverview() {
             id="portfolio"
             index="01"
             eyebrow="The portfolio"
-            title="Four products. Four everyday problems."
+            title="Built around an everyday problem."
             align="split"
-            lead="Each one is a working application you can explore today."
+            lead="A working application you can explore today."
           />
           <div className="mt-16 space-y-24 md:space-y-32">
             {products.map((p, i) => (

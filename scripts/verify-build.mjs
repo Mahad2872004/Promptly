@@ -53,7 +53,10 @@ try {
   }
   const redirects = {
     "/portfolio": "/products",
-    "/portfolio/xsender": "/products/xsender",
+    "/portfolio/xsender": "/products",
+    "/products/xsender": "/products",
+    "/products/lumetry": "/products",
+    "/products/retailflow": "/products",
     "/ai-architect": "/blueprint",
     "/client-portal": "/portal-demo",
     "/consultation": "/contact#book",

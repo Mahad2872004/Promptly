@@ -10,7 +10,7 @@ import { EASE } from "../../lib/motion";
 export const PROJECT_TYPES = [
   "Software engineering",
   "Business automation",
-  "xSender product enquiry",
+  "LeadFlow product enquiry",
   "Enterprise SaaS",
   "AI / LLM Integration",
   "Cloud Architecture",

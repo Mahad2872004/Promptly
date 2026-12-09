@@ -15,7 +15,7 @@ import {
   StaggerItem,
 } from "../../components/ui";
 import { ClosingCTA } from "../../components/site/ClosingCTA";
-import { ServicePreview } from "../../components/site/ServicePreview";
+import { SERVICE_VISUALS } from "../service/visuals";
 import { allServices, engagementModels } from "../../content/services";
 import { faqs } from "../../content/faq";
 import { cn } from "../../lib/cn";
@@ -108,9 +108,9 @@ export default function ServicesOverview() {
                       </Button>
                     </div>
                   </div>
-                  <div className="min-h-[260px] border-t border-border bg-bg-sunken/60 p-8 md:p-12 lg:border-t-0 lg:border-l">
-                    <div className="mx-auto h-full max-w-sm">
-                      <ServicePreview path={s.path} />
+                  <div className="flex min-h-[260px] items-center border-t border-border bg-bg-sunken/60 p-6 md:p-10 lg:border-t-0 lg:border-l">
+                    <div className="mx-auto w-full max-w-lg" aria-hidden>
+                      {React.createElement(SERVICE_VISUALS[s.visual])}
                     </div>
                   </div>
                 </Card>

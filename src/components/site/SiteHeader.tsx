@@ -171,8 +171,8 @@ export function SiteHeader() {
                 {section("/products") && <ActiveBar />}
               </NavigationMenu.Trigger>
               <NavigationMenu.Content className="ds-navmenu-content">
-                <div className="w-[680px] p-3">
-                  <ul className="grid grid-cols-2 gap-2">
+                <div className={cn("p-3", productLinks.length > 1 ? "w-[680px]" : "w-[360px]")}>
+                  <ul className={cn("grid gap-2", productLinks.length > 1 && "grid-cols-2")}>
                     {productLinks.map((p) => (
                       <li key={p.path}>
                         <NavigationMenu.Link asChild>

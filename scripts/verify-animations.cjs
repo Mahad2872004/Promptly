@@ -18,7 +18,7 @@ const ROUTES = [
   "/", "/services", "/services/ai-solutions", "/services/software-development",
   "/services/digital-transformation", "/services/startup-support", "/portfolio",
   "/ai-architect", "/about", "/client-portal", "/contact", "/consultation",
-  "/products/xsender", "/products", "/industries/startups",
+  "/products/leadflow", "/products", "/industries/startups",
   "/industries/ecommerce", "/industries/realestate", "/industries/enterprise",
 ];
 

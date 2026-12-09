@@ -11,7 +11,7 @@ export const pageMeta: Record<string, [string, string]> = {
   "/faq": ["Frequently asked questions", "Answers about software projects, pricing, timelines, collaboration, and working with Promptly."],
   "/": [
     "Software engineering, automation & products",
-    "Promptly builds custom software, intelligent business workflows, and proprietary SaaS products. Explore our engineering services and xSender.",
+    "Promptly builds custom software, intelligent business workflows, and proprietary SaaS products. Explore our engineering services and LeadFlow.",
   ],
   "/services": [
     "Technology services",
@@ -35,11 +35,7 @@ export const pageMeta: Record<string, [string, string]> = {
   ],
   "/products": [
     "Portfolio",
-    "Explore xSender, Lumetry, LeadFlow, and RetailFlow: messaging automation, Shopify metrics, lead management, and retail operations.",
-  ],
-  "/products/xsender": [
-    "xSender — WhatsApp order management",
-    "Explore xSender, a Promptly product focused on organizing WhatsApp commerce workflows. Request a product walkthrough.",
+    "Explore LeadFlow, our lead management workspace: capture inquiries, track pipeline stages, and plan follow-ups.",
   ],
   "/about": [
     "About Promptly",
@@ -92,7 +88,11 @@ export const NOINDEX = new Set(["/portal-demo"]);
  */
 export const REDIRECTS: Record<string, string> = {
   "/portfolio": "/products",
-  "/portfolio/xsender": "/products/xsender",
+  "/portfolio/xsender": "/products",
+  // Retired products: old links land on the products page instead of a 404.
+  "/products/xsender": "/products",
+  "/products/lumetry": "/products",
+  "/products/retailflow": "/products",
   "/ai-architect": "/blueprint",
   "/client-portal": "/portal-demo",
   "/consultation": "/contact#book",

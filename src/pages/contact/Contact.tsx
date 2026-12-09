@@ -84,7 +84,7 @@ export default function Contact() {
   }, [location.hash]);
 
   const product = new URLSearchParams(location.search).get("product");
-  const initialType = product === "xsender" ? "xSender product enquiry" : PROJECT_TYPES[0];
+  const initialType = product === "leadflow" ? "LeadFlow product enquiry" : PROJECT_TYPES[0];
   const initialMessage = (location.state as { message?: string } | null)?.message ?? "";
 
   return (

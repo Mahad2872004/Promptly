@@ -90,10 +90,15 @@
   --ring: var(--brand-deep);
 
   --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  --elev-1: 0 1px 2px rgba(11, 17, 26, 0.04), 0 2px 6px -2px rgba(11, 17, 26, 0.05);
-  --elev-2: 0 1px 2px rgba(11, 17, 26, 0.04), 0 8px 24px -8px rgba(11, 17, 26, 0.1),
-    0 24px 48px -24px rgba(11, 17, 26, 0.1);
-  --elev-3: 0 2px 4px rgba(11, 17, 26, 0.04), 0 24px 60px -16px rgba(11, 17, 26, 0.18);
+  /* Layered, slightly cool shadows: a contact shadow plus a soft ambient one. */
+  --elev-1: 0 1px 1px rgba(11, 17, 26, 0.03), 0 2px 4px -1px rgba(11, 17, 26, 0.04),
+    0 8px 16px -10px rgba(11, 17, 26, 0.08);
+  --elev-2: 0 1px 2px rgba(11, 17, 26, 0.04), 0 6px 12px -4px rgba(11, 17, 26, 0.06),
+    0 22px 44px -14px rgba(11, 17, 26, 0.14);
+  --elev-3: 0 2px 4px rgba(11, 17, 26, 0.04), 0 12px 24px -8px rgba(11, 17, 26, 0.08),
+    0 44px 88px -28px rgba(11, 17, 26, 0.22);
+  /* Card surface: white with the faintest fall-off toward the bottom edge. */
+  --card-surface: linear-gradient(180deg, #ffffff 0%, #fcfdfe 100%);
 
   --grid-line: rgba(11, 17, 26, 0.05);
   --noise-opacity: 0.02;
@@ -138,7 +143,8 @@
 
   --ring: var(--brand-teal);
 
-  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --card-surface: linear-gradient(180deg, #131c29 0%, #0f1722 100%);
   --elev-1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --elev-2: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -8px rgba(0, 0, 0, 0.5);
   --elev-3: 0 2px 4px rgba(0, 0, 0, 0.4), 0 32px 80px -20px rgba(0, 0, 0, 0.7);

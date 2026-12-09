@@ -113,7 +113,7 @@ export const aiSolutions: ServiceContent = {
         "Remaining workflows are shipped in sequence with dashboards, alerting, and an agreed accuracy target per use case.",
     },
   ],
-  relatedProducts: ["xsender", "leadflow"],
+  relatedProducts: ["leadflow"],
   faqIds: ["existing-application", "specification", "cost"],
   closing: {
     title: "Have a process worth automating?",
@@ -195,7 +195,7 @@ export const softwareDevelopment: ServiceContent = {
         "Full repository, documentation and a walkthrough with your team. Ongoing support is optional, never a lock-in.",
     },
   ],
-  relatedProducts: ["retailflow", "lumetry"],
+  relatedProducts: [],
   faqIds: ["existing-application", "timeline", "after-launch"],
   closing: {
     title: "Ready to scope a build?",
@@ -275,7 +275,7 @@ export const digitalTransformation: ServiceContent = {
         "Documentation, training sessions and a support window, so the new system is what the team actually uses.",
     },
   ],
-  relatedProducts: ["retailflow", "lumetry"],
+  relatedProducts: [],
   faqIds: ["existing-application", "scope-changes", "after-launch"],
   closing: {
     title: "Still running the business on spreadsheets?",
@@ -353,7 +353,7 @@ export const startupSupport: ServiceContent = {
         "We instrument the product, watch what people actually do, and iterate against that rather than the roadmap.",
     },
   ],
-  relatedProducts: ["leadflow", "xsender"],
+  relatedProducts: ["leadflow"],
   faqIds: ["specification", "cost", "timeline"],
   closing: {
     title: "Have an idea and no engineering team?",

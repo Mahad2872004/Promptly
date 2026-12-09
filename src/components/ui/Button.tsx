@@ -13,15 +13,17 @@ const base =
   "motion-reduce:transform-none";
 
 const variants: Record<ButtonVariant, string> = {
+  // A slight top-to-bottom fall-off, an inner highlight and a soft teal glow
+  // give the fill depth without changing the brand colour.
   primary:
-    "bg-accent text-accent-fg rounded-control " +
-    "shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_1px_2px_rgba(11,17,26,0.14)] " +
+    "bg-accent bg-[image:linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0)_60%)] text-accent-fg rounded-control " +
+    "shadow-[inset_0_1px_0_rgba(255,255,255,0.45),inset_0_-1px_0_rgba(11,17,26,0.08),0_1px_2px_rgba(11,17,26,0.12),0_6px_16px_-8px_var(--accent-glow)] " +
     "hover:-translate-y-px hover:bg-accent-hover " +
-    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_30px_-8px_var(--accent-glow)] " +
+    "hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),inset_0_-1px_0_rgba(11,17,26,0.08),0_1px_2px_rgba(11,17,26,0.12),0_12px_32px_-10px_var(--accent-glow)] " +
     "active:translate-y-0",
   secondary:
     "bg-bg-raised text-fg rounded-control border border-border-strong shadow-elev-1 " +
-    "hover:-translate-y-px hover:border-fg-subtle active:translate-y-0",
+    "hover:-translate-y-px hover:border-fg-subtle hover:shadow-elev-2 active:translate-y-0",
   ghost: "text-fg rounded-control hover:bg-fg/[0.06]",
   link: "text-accent-text underline-offset-4 decoration-1 hover:underline",
 };

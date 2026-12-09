@@ -59,8 +59,8 @@ export const productLinks = products.map((p) => ({
   category: p.category,
   /** Small variant — the mega-menu shows it at ~320px. */
   image: p.preview.src.replace(".webp", "-640.webp"),
-  /** xSender has a public live demo — it gets the orange badge. */
-  live: p.id === "xsender",
+  /** Products with a public live demo get the orange badge. */
+  live: !!p.embeddableDemo,
 }));
 
 export const resources: NavLink[] = [

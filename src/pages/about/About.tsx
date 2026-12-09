@@ -43,6 +43,8 @@ const principles = [
   },
 ];
 
+const caseStudyProduct = products.find((p) => p.caseStudy);
+
 export default function About() {
   return (
     <>
@@ -180,41 +182,55 @@ export default function About() {
               simplify, what to automate, and what to leave alone. We bring that same care to the systems we build
               with you.
             </p>
-            <Button to="/products" variant="secondary" iconRight className="mt-10">
-              Explore our products
-            </Button>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Button to="/products" variant="secondary" iconRight>
+                Explore our products
+              </Button>
+              {caseStudyProduct && (
+                <Button to={`${caseStudyProduct.path}#case-study`} variant="link" iconRight>
+                  How we built {caseStudyProduct.name}
+                </Button>
+              )}
+            </div>
           </Reveal>
-          <Stagger as="ul" className="grid gap-3">
+          <Stagger as="ul" className="grid gap-4">
             {products.map((p) => (
               <StaggerItem as="li" key={p.id}>
-                <Link
-                  to={p.path}
-                  className="group flex items-center gap-5 rounded-card border border-border bg-bg-raised p-4 shadow-elev-1 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-border-strong"
-                >
-                  <img
-                    src={p.preview.src}
-                    srcSet={p.preview.srcSet}
-                    sizes="96px"
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    width={128}
-                    height={72}
-                    className="h-14 w-24 shrink-0 rounded-lg border border-border object-cover object-top"
-                  />
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-2">
-                      <span className="font-semibold text-fg">{p.name}</span>
-                      {p.embeddableDemo && <Badge variant="live">Live</Badge>}
+                <Card as="article" padded={false} interactive className="group relative overflow-hidden">
+                  <div className="overflow-hidden border-b border-border bg-bg-sunken">
+                    <img
+                      src={p.preview.src}
+                      srcSet={p.preview.srcSet}
+                      sizes="(min-width: 1024px) 560px, 100vw"
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width={p.preview.width}
+                      height={p.preview.height}
+                      className="block h-auto w-full transition-transform duration-700 ease-brand group-hover:scale-[1.02]"
+                    />
+                  </div>
+                  <div className="flex items-end justify-between gap-6 p-6">
+                    <div className="min-w-0">
+                      <p className="flex items-center gap-2 font-mono text-eyebrow text-fg-subtle uppercase">
+                        {p.category}
+                        {p.embeddableDemo && <Badge variant="live">Live</Badge>}
+                      </p>
+                      <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] text-fg">
+                        <Link to={p.path} className="after:absolute after:inset-0 after:content-['']">
+                          {p.name}
+                        </Link>
+                      </h3>
+                      <p className="mt-1 text-fg-muted">{p.description}</p>
+                    </div>
+                    <span
+                      aria-hidden
+                      className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border text-fg transition-transform duration-300 group-hover:translate-x-1"
+                    >
+                      <ArrowRight size={18} />
                     </span>
-                    <span className="block truncate text-sm text-fg-muted">{p.description}</span>
-                  </span>
-                  <ArrowRight
-                    size={18}
-                    aria-hidden
-                    className="shrink-0 text-fg-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-fg"
-                  />
-                </Link>
+                  </div>
+                </Card>
               </StaggerItem>
             ))}
           </Stagger>

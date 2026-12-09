@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Linkedin, Mail, MapPin } from "lucide-react";
-import { Badge, Button } from "../ui";
+import { Badge, Button, GlowOrb, GridBackground } from "../ui";
 import {
   company,
   CONTACT_EMAIL,
@@ -23,8 +23,12 @@ const columns = [
 
 export function SiteFooter() {
   return (
-    <footer className="relative isolate overflow-hidden border-t border-border bg-bg text-fg">
-      <div className="wrap-wide pt-20 md:pt-28">
+    // Always dark: a quiet, solid ending to every page in either theme.
+    <footer data-theme="dark" className="relative isolate overflow-hidden border-t border-border bg-bg text-fg">
+      <GridBackground fade="bottom" size={64} />
+      <GlowOrb color="teal" size={820} className="-top-[30rem] -left-64 -z-10 [--orb-strength:0.16]" />
+      <GlowOrb color="orange" size={560} className="-right-56 bottom-0 -z-10 [--orb-strength:0.07]" />
+      <div className="wrap-wide relative pt-20 md:pt-28">
         <div className="flex flex-col gap-8 border-b border-border pb-16 md:flex-row md:items-end md:justify-between">
           <p className="max-w-2xl text-h2">
             Thoughtful engineering.
@@ -116,7 +120,7 @@ export function SiteFooter() {
           in the document (and isn't held to text-contrast rules). */}
       <div
         aria-hidden
-        className="pointer-events-none -mb-[0.18em] text-center text-[clamp(5rem,21vw,20rem)] leading-none font-semibold tracking-[-0.065em] whitespace-nowrap text-border select-none before:content-['Promptly.']"
+        className="pointer-events-none relative -mb-[0.18em] text-center text-[clamp(5rem,21vw,20rem)] leading-none font-semibold tracking-[-0.065em] whitespace-nowrap select-none before:bg-[linear-gradient(180deg,rgba(242,245,248,0.13)_0%,rgba(242,245,248,0.02)_75%)] before:bg-clip-text before:text-transparent before:content-['Promptly.']"
       />
     </footer>
   );

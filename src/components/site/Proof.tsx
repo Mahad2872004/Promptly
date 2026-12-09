@@ -1,12 +1,46 @@
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import {
+  SiExpress,
+  SiGooglecloud,
+  SiGooglegemini,
+  SiGraphql,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiReact,
+  SiShopify,
+  SiStripe,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
+} from "react-icons/si";
 import { Card, Marquee, SectionHeader, Stat } from "../ui";
 import { clients, outcomes, testimonials } from "../../content/proof";
 import { EASE } from "../../lib/motion";
 
+/** Technologies named in our service and industry pages. Keep the two in sync. */
+const STACK = [
+  { name: "React", Icon: SiReact },
+  { name: "Next.js", Icon: SiNextdotjs },
+  { name: "TypeScript", Icon: SiTypescript },
+  { name: "Tailwind CSS", Icon: SiTailwindcss },
+  { name: "Node.js", Icon: SiNodedotjs },
+  { name: "Express", Icon: SiExpress },
+  { name: "PostgreSQL", Icon: SiPostgresql },
+  { name: "Supabase", Icon: SiSupabase },
+  { name: "GraphQL", Icon: SiGraphql },
+  { name: "Google Cloud", Icon: SiGooglecloud },
+  { name: "Vercel", Icon: SiVercel },
+  { name: "Stripe", Icon: SiStripe },
+  { name: "Shopify", Icon: SiShopify },
+  { name: "Gemini", Icon: SiGooglegemini },
+];
+
 /**
- * Client logo strip. Falls back to a plain capability strip while
+ * Client logo strip. Falls back to the technology strip while
  * content/proof.ts has no clients — never placeholder logos.
  */
 export function TrustStrip() {
@@ -23,15 +57,21 @@ export function TrustStrip() {
     );
   }
   return (
-    <div className="wrap py-10">
-      <ul className="grid grid-cols-2 gap-y-3 text-center text-[0.9375rem] text-fg-muted sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-8">
-        {["Web apps", "AI automation", "Integrations", "Product strategy"].map((item, i) => (
-          <li key={item} className="sm:flex sm:items-center sm:gap-8">
-            {i > 0 && <span aria-hidden className="hidden size-1 rounded-full bg-border-strong sm:block" />}
-            {item}
-          </li>
+    <div className="wrap-wide py-10 md:py-12">
+      <p className="mb-7 text-center font-mono text-eyebrow text-fg-subtle uppercase">
+        Built on proven, modern technology
+      </p>
+      <Marquee label="Technologies we build with" duration={50} gap="3.5rem">
+        {STACK.map(({ name, Icon }) => (
+          <span
+            key={name}
+            className="inline-flex items-center gap-2.5 text-[1.0625rem] font-medium tracking-[-0.01em] whitespace-nowrap text-fg-muted transition-colors hover:text-fg"
+          >
+            <Icon aria-hidden className="size-[1.375rem] shrink-0" />
+            {name}
+          </span>
         ))}
-      </ul>
+      </Marquee>
     </div>
   );
 }

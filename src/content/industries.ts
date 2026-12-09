@@ -102,7 +102,12 @@ export const industries: Industry[] = [
         tags: ["React Native", "iOS & Android", "Push"],
       },
     ],
-    related: { kind: "product", id: "retailflow" },
+    related: {
+      kind: "tool",
+      label: "Project Blueprint",
+      path: "/blueprint",
+      text: "Describe how an order moves today and get a preliminary technical plan in under a minute.",
+    },
     cta: { title: "Losing time between channels?", text: "Show us how an order moves today." },
   },
   {

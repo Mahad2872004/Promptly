@@ -52,7 +52,7 @@ function MemberCard({ member }: { member: TeamMember }) {
         <div className="relative aspect-[4/5] overflow-hidden border-b border-border bg-bg-sunken">
           <Portrait
             member={member}
-            className="h-full w-full saturate-[0.85] transition-[transform,filter] duration-700 ease-brand group-hover:scale-[1.03] group-hover:saturate-100"
+            className="h-full w-full grayscale contrast-[1.04] transition-[transform,filter] duration-700 ease-brand group-focus-within:grayscale-0 group-hover:scale-[1.03] group-hover:grayscale-0"
           />
           {/* Specialties rise in on hover/focus (desktop); the profile dialog has them all. */}
           <div className="absolute inset-x-0 bottom-0 translate-y-3 bg-gradient-to-t from-ink-950/85 via-ink-950/50 to-transparent p-5 pt-16 opacity-0 transition-[opacity,transform] duration-500 ease-brand group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100">

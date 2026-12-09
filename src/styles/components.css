@@ -50,7 +50,8 @@
 .ds-card {
   position: relative;
   isolation: isolate;
-  background: var(--bg-raised);
+  background-color: var(--bg-raised);
+  background-image: var(--card-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--highlight), var(--elev-1);
@@ -61,7 +62,8 @@
 }
 
 .ds-card[data-interactive="true"]:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
   box-shadow: var(--highlight), var(--elev-2);
 }
 

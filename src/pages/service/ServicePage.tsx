@@ -20,17 +20,7 @@ import { cn } from "../../lib/cn";
 import { products } from "../../data/products";
 import { faqs } from "../../content/faq";
 import type { ServiceContent } from "../../content/services";
-import { DecisionFlow } from "./visuals/DecisionFlow";
-import { CodePreview } from "./visuals/CodePreview";
-import { SystemsMap } from "./visuals/SystemsMap";
-import { Roadmap } from "./visuals/Roadmap";
-
-const VISUALS: Record<ServiceContent["visual"], React.ComponentType> = {
-  code: CodePreview,
-  "decision-flow": DecisionFlow,
-  "systems-map": SystemsMap,
-  roadmap: Roadmap,
-};
+import { SERVICE_VISUALS as VISUALS } from "./visuals";
 
 const SECTIONS = [
   { id: "problems", label: "Problems we solve" },
