@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, Check, Loader2, Send } from "lucide-react";
 import { supabase } from "../../lib/supabase";
+import { track } from "../../lib/analytics";
 import { Button, Input, Select, Textarea, useToast } from "../../components/ui";
 import { CONTACT_EMAIL } from "../../content/navigation";
 import { cn } from "../../lib/cn";
@@ -88,6 +89,7 @@ export function BriefForm({ initialType, initialMessage }: { initialType: string
       });
       if (error) throw error;
       setSent(true);
+      track("Brief sent", { projectType });
       toast({ variant: "success", title: "Brief sent", description: "We’ll reply within one business day." });
     } catch {
       const msg = `We could not send your brief. Please try again or email ${CONTACT_EMAIL}.`;
